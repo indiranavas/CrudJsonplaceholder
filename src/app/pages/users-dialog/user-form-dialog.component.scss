@@ -1,0 +1,66 @@
+
+.cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-sleek .mat-mdc-dialog-surface {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 56px rgba(0,0,0,.28);
+}
+
+
+.dialog-sleek h2[mat-dialog-title] {
+  margin: 0;
+  padding: 18px 20px 6px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.dialog-sleek .mat-mdc-dialog-content {
+  padding: 8px 20px 0;
+  max-height: 72vh; 
+  overflow: auto;
+}
+
+
+.dialog-sleek .form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.dialog-sleek .form mat-form-field {
+  width: 100%;
+  --mdc-outlined-text-field-container-shape: 12px; 
+}
+
+
+.dialog-sleek .mat-mdc-dialog-actions {
+  padding: 14px 16px 16px;
+  border-top: 1px solid rgba(0,0,0,.06);
+  gap: 8px;
+}
+
+
+.dialog-sleek .mat-mdc-button-base {
+  border-radius: 10px;
+  height: 40px;
+  padding: 0 18px;
+}
+
+
+.dialog-sleek {
+  --mat-form-field-container-vertical-padding: 18px;
+}
+
+.dialog-sleek .mat-mdc-text-field-wrapper {
+  min-height: 70px; 
+}
+
+@media (max-width: 720px) {
+  .dialog-sleek .form { grid-template-columns: 1fr; }
+  .dialog-sleek .mat-mdc-dialog-surface { width: 96vw !important; }
+}

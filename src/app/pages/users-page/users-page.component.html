@@ -1,0 +1,63 @@
+<mat-card class="container">
+  <mat-toolbar color="primary" class="toolbar" role="heading">
+    <span>Users CRUD — BCI</span>
+    <span class="spacer"></span>
+    <button mat-stroked-button color="accent" (click)="openCreate()">
+      <mat-icon>person_add</mat-icon>
+      Crear
+    </button>
+    <button mat-stroked-button class="ml8" (click)="reset()">
+      <mat-icon>restore</mat-icon>
+      Restablecer
+    </button>
+  </mat-toolbar>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="w100">
+      <mat-label>Buscar</mat-label>
+      <input matInput (input)="filter.set($any($event.target).value)"
+        placeholder="Nombre, email, teléfono, ciudad..." />
+      <button mat-icon-button matSuffix *ngIf="filter()" (click)="filter.set('')"><mat-icon>close</mat-icon></button>
+    </mat-form-field>
+  </div>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="filtered()" class="mat-elevation-z1">
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let u">{{ u.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="phone">
+        <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+        <td mat-cell *matCellDef="let u">{{ u.phone }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="city">
+        <th mat-header-cell *matHeaderCellDef>Ciudad</th>
+        <td mat-cell *matCellDef="let u">{{ u.city }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="text-right">Acciones</th>
+        <td mat-cell *matCellDef="let u" class="text-right">
+          <button mat-icon-button color="primary" (click)="openEdit(u)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="delete(u)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</mat-card>
