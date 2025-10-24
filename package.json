@@ -2,11 +2,7 @@
   "name": "angular-crud-jsonplaceholder-bci",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "deploy:gh": "ng build --configuration production --base-href /CrudJsonplaceholder/ && npx angular-cli-ghpages --dir=dist/angular-crud-jsonplaceholder-bci/browser"
   },
   "private": true,
   "dependencies": {
