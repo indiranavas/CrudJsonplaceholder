@@ -12,7 +12,7 @@ import { User } from '../../services/users.services';
   template: `
     <h2 mat-dialog-title>{{ data ? 'Editar usuario' : 'Crear usuario' }}</h2>
 
-    <!-- usa esta caja como content para controlar padding y grid -->
+    
     <div mat-dialog-content class="content" [formGroup]="form">
       <div class="form-grid">
         <mat-form-field appearance="outline">
@@ -61,14 +61,14 @@ import { User } from '../../services/users.services';
     </div>
   `,
   styles: [`
-    /* caja del contenido con buen padding y scroll si es necesario */
+   
     .content {
       padding: 20px 24px;
       max-height: 70vh;
       overflow: auto;
     }
 
-    /* grid cómodo: 2 columnas en desktop, 1 en mobile */
+  
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -77,14 +77,14 @@ import { User } from '../../services/users.services';
 
     mat-form-field { width: 100%; }
 
-    /* más aire en las acciones */
+  
     .actions {
       padding: 16px 24px;
       border-top: 1px solid rgba(0,0,0,.06);
       gap: 10px;
     }
 
-    /* responsive */
+   
     @media (max-width: 840px) {
       .form-grid { grid-template-columns: 1fr; }
     }
